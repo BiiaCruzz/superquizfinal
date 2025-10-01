@@ -42,6 +42,16 @@ class Usuarios
     return $result->fetchAll(PDO::FETCH_ASSOC);
   }
 
-
+    public static function buscarPorNome($nome)
+    {
+        $conn = new Database();
+        $result = $conn->executeQuery(
+            'SELECT id, nome, senha FROM tb_usuarios WHERE nome = :NOME',
+            array(
+                ':NOME' => $nome
+            )
+        );
+        return $result->fetch(PDO::FETCH_OBJ);
+    }
   
 }

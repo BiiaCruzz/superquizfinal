@@ -64,10 +64,10 @@
             <p class="text-white opacity-70 mb-6 text-sm">Entre na sua conta ou crie uma nova.</p>
 
             <div class="flex bg-white/30 p-1 rounded-xl mb-6 shadow-inner">
-                <button id="tab-login" class="flex-1 py-2 px-4 text-sm text-white rounded-lg transition-all hover:bg-white/10">
+                <button id="tab-login" class="flex-1 py-2 px-4 text-sm text-white rounded-lg transition-all tab-active-login shadow-md">
                     Entrar
                 </button>
-                <button id="tab-register" class="flex-1 py-2 px-4 text-sm text-white rounded-lg transition-all hover:bg-white/10 tab-active-register shadow-md">
+                <button id="tab-register" class="flex-1 py-2 px-4 text-sm text-white rounded-lg transition-all hover:bg-white/10">
                     Cadastrar
                 </button>
             </div>
@@ -85,13 +85,13 @@
         // --- Modelos de Formulários (Action e Name atualizados) ---
 
         const loginFormHTML = `
-            <form id="login-form" method="POST" action="/usuario/login">
+            <form id="login-form" method="POST" action="/usuario/entrar">
                 
                 <div class="mb-5">
                     <label for="login-nome" class="block text-sm font-medium text-white mb-2">Nome de Usuário</label>
                     <input type="text" id="login-nome" name="nome_usuario" placeholder="Digite seu nome" required
                             class="w-full p-3 rounded-xl border border-white/50 bg-white/20 text-white placeholder-white/70 
-                                     focus:outline-none focus:ring-2 focus:ring-orange-400/80 transition-shadow duration-300 shadow-lg"
+                                            focus:outline-none focus:ring-2 focus:ring-orange-400/80 transition-shadow duration-300 shadow-lg"
                             onfocus="handleFocus(this)" onblur="handleBlur(this)">
                 </div>
 
@@ -99,14 +99,14 @@
                     <label for="login-senha" class="block text-sm font-medium text-white mb-2">Senha</label>
                     <input type="password" id="login-senha" name="senha" placeholder="Digite sua senha" required
                             class="w-full p-3 rounded-xl border border-white/50 bg-white/20 text-white placeholder-white/70 
-                                     focus:outline-none focus:ring-2 focus:ring-orange-400/80 transition-shadow duration-300 shadow-lg"
+                                            focus:outline-none focus:ring-2 focus:ring-orange-400/80 transition-shadow duration-300 shadow-lg"
                             onfocus="handleFocus(this)" onblur="handleBlur(this)">
                 </div>
-
+                <?php if (isset($data['erro'])): ?><div class="alert alert-danger"><?= htmlspecialchars($data['erro']) ?></div><?php endif; ?>
                 <button type="submit"
                         class="w-full py-3 bg-yellow-500 text-white font-bold rounded-xl shadow-lg hover:bg-yellow-600 
-                               transition-all duration-300 transform hover:scale-[1.01] active:scale-95 
-                               focus:outline-none focus:ring-4 focus:ring-yellow-400/70">
+                                transition-all duration-300 transform hover:scale-[1.01] active:scale-95 
+                                focus:outline-none focus:ring-4 focus:ring-yellow-400/70">
                     Entrar
                 </button>
             </form>
@@ -119,7 +119,7 @@
                     <label for="register-nome" class="block text-sm font-medium text-white mb-2">Nome Completo</label>
                     <input type="text" id="register-nome" name="nome" placeholder="Digite seu nome completo" required
                             class="w-full p-3 rounded-xl border border-white/50 bg-white/20 text-white placeholder-white/70 
-                                     focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg"
+                                            focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg"
                             onfocus="handleFocus(this)" onblur="handleBlur(this)">
                 </div>
 
@@ -127,8 +127,8 @@
                     <label for="register-turma" class="block text-sm font-medium text-white mb-2">Turma</label>
                     <select id="register-turma" name="turma" required
                             class="w-full p-3 rounded-xl border border-white/50 bg-white/20 text-white 
-                                     focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg 
-                                     appearance-none cursor-pointer"
+                                            focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg 
+                                            appearance-none cursor-pointer"
                             onfocus="handleFocus(this)" onblur="handleBlur(this)">
                         <option value="" disabled selected class="bg-gray-800 text-white">Selecione sua turma...</option>
 
@@ -160,14 +160,14 @@
                     <label for="register-senha" class="block text-sm font-medium text-white mb-2">Senha</label>
                     <input type="password" id="register-senha" name="senha" placeholder="Crie uma senha" required minlength="6"
                             class="w-full p-3 rounded-xl border border-white/50 bg-white/20 text-white placeholder-white/70 
-                                     focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg"
+                                            focus:outline-none focus:ring-2 focus:ring-purple-400/80 transition-shadow duration-300 shadow-lg"
                             onfocus="handleFocus(this)" onblur="handleBlur(this)">
                 </div>
 
                 <button type="submit"
                         class="w-full py-3 bg-purple-600 text-white font-bold rounded-xl shadow-lg hover:bg-purple-700 
-                               transition-all duration-300 transform hover:scale-[1.01] active:scale-95 
-                               focus:outline-none focus:ring-4 focus:ring-purple-400/70">
+                                transition-all duration-300 transform hover:scale-[1.01] active:scale-95 
+                                focus:outline-none focus:ring-4 focus:ring-purple-400/70">
                     Criar Conta
                 </button>
             </form>
@@ -216,6 +216,6 @@
         tabLogin.addEventListener('click', () => switchTab('login'));
         tabRegister.addEventListener('click', () => switchTab('register'));
 
-        // Define o estado inicial como 'cadastro'
-        switchTab('register'); 
+        // ALTERAÇÃO 2: Define o estado inicial como 'login'
+        switchTab('login'); 
     </script>

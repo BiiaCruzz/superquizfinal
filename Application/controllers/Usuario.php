@@ -19,8 +19,10 @@ class Usuario extends Controller
     $turma = $_POST['turma'];
     $senha = $_POST['senha'];
 
+    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+
     $Usuarios = $this->model('Usuarios');
-    $Usuarios::salvar($nome, $turma, $senha);
+    $Usuarios::salvar($nome, $turma, $senhaHash);
 
     if ($fe) {
       $this->redirect('/usuario/login');
@@ -71,6 +73,33 @@ public function cadastro()
     $this->redirect('usuario/index');
   }
 
-  
+  public function entrar()
+  {
+    
+      if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+          $nome = $_POST['nome_usuario'];
+          $senha = $_POST['senha'];
+
+          $Usuarios = $this->model('Usuarios');
+          $usuario = $Usuarios::buscarPorNome($nome);
+
+          if ($usuario && password_verify($senha, $usuario->senha)) {
+              session_start();
+              $_SESSION['usuario_logado'] = $usuario;
+              $this->redirect('/home');
+          } else {
+              $this->view('usuario/login', ['erro' => 'Nome ou senha inválidos.']);
+          }
+      } else {
+          $this->view('usuario/login');
+      }
+  }
+  public function sair()
+  {
+      session_start();
+      session_unset();
+      session_destroy();
+      $this->redirect('/home');
+  }  
 
 }
