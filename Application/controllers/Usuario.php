@@ -1,5 +1,4 @@
 <?php
-
 use Application\core\Controller;
 
 class Usuario extends Controller
@@ -14,7 +13,7 @@ class Usuario extends Controller
     ]);
   }
 
-  public function salvar()  
+  public function salvar($fe=null)  
   {
     $nome = $_POST['nome'];
     $turma = $_POST['turma'];
@@ -23,7 +22,12 @@ class Usuario extends Controller
     $Usuarios = $this->model('Usuarios');
     $Usuarios::salvar($nome, $turma, $senha);
 
-    $this->redirect('usuario/index');
+    if ($fe) {
+      $this->redirect('/usuario/login');
+      return;
+    } else {
+      $this->redirect('usuario/index');
+    }
   }
 
   public function excluir($id)
@@ -36,8 +40,24 @@ class Usuario extends Controller
 
 public function login()  
   { 
-    if(!isset($_POST['nome']) || !isset($_POST['turma']) || !isset($_POST['senha'])) {
+    if(!isset($_POST['nome']) || !isset($_POST['senha'])) {
       $this->view('usuario/login');
+      return;
+    }
+
+    $nome = $_POST['nome'];
+    $senha = $_POST['senha'];
+
+    $Usuarios = $this->model('Usuarios');
+    $Usuarios::login($nome, $senha);
+
+    $this->redirect('usuario/index');
+  }
+
+public function cadastro()  
+  { 
+    if(!isset($_POST['nome']) || !isset($_POST['turma']) || !isset($_POST['senha'])) {
+      $this->view('usuario/cadastro');
       return;
     }
 
@@ -46,10 +66,11 @@ public function login()
     $senha = $_POST['senha'];
 
     $Usuarios = $this->model('Usuarios');
-    $Usuarios::login($nome, $turma, $senha);
+    $Usuarios::cadastro($nome, $turma, $senha);
 
     $this->redirect('usuario/index');
   }
 
+  
 
 }

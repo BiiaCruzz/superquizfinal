@@ -54,7 +54,8 @@
                         <strong>Não Recarregar:</strong> Não recarregue a página durante o quiz, pois isso reiniciará seu progresso.
                     </li>
                     <li>
-                        <strong>Login:</strong> É necessário efetuar o login. Cada usuário pode realizar apenas um cadastro.
+                        <strong>Login:</strong> Para prosseguir, é requerido que o usuário realize o procedimento de login e preencha os campos de nome completo e turma correspondente. 
+                        Informa-se que apenas um cadastro é permitido por indivíduo.
                     </li>
                     <li>
                         <strong>Prêmios:</strong> O brinde surpresa será concedido aos primeiro, segundo e terceiro colocados. Não serão aceitos cadastros múltiplos com o mesmo nome para a obtenção do prêmio.
@@ -70,7 +71,7 @@
             <!-- Botão de Iniciar -->
             <div class="text-center mt-8">
                 <a href="/home" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 shadow-md">
-                    Voltar para o Início
+                ← Voltar
                 </a>
             </div>
         </section>

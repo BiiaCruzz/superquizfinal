@@ -42,5 +42,6 @@ class Usuarios
     return $result->fetchAll(PDO::FETCH_ASSOC);
   }
 
+
   
 }

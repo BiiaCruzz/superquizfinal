@@ -9,25 +9,19 @@
     <?php else: ?>
       <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
       <link rel="stylesheet" href="/assets/css/style.css">
-      <link rel="stylesheet" href="/assets/css/login.css">
     <?php endif; ?>
   </head>
+
+<?php if (($_SERVER['REQUEST_URI'] === '/ranking')) ?>
+      <script src="https://cdn.tailwindcss.com"></script>
+
 <body class="bg-custom-gradient text-white h-screen flex flex-col">
 
   <?php if (($_SERVER['REQUEST_URI'] === '/home') || ($_SERVER['REQUEST_URI'] === '/')): ?>
   <!-- Tailwind -->
   <?php else: ?>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-    <a class="navbar-brand" href="#">
-      <img src="/assets/img/logo.png" alt="Stopots Logo" width="30" height="24" class="d-inline-block align-text-top">
-      SUPER<span class="text-warning">QUIZZ</span>
-    </a>
 
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+ 
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
@@ -51,6 +45,9 @@
         <li class="nav-item">
           <a class="nav-link" href="/usuario/login">Login</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/usuario/cadastro">Regra</a>
+        </li>
       </ul>
     </div>
   </div>
@@ -72,7 +69,7 @@
             const menuButton = document.getElementById('menu-button');
             const closeMenuButton = document.getElementById('close-menu');
             const mobileMenu = document.getElementById('mobile-menu');
-
+OiOi . 
             menuButton.addEventListener('click', () => {
                 mobileMenu.classList.remove('hidden');
             });
@@ -85,6 +82,7 @@
   <?php else: ?>
     <script src="/assets/js/jquery.slim.min.js"></script>
     <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/ranking.js"></script>
   <?php endif; ?>
   </body>
 </html>

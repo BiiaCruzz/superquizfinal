@@ -6,9 +6,9 @@
             </div>
         </div>
         <nav class="hidden md:flex items-center space-x-8 text-lg font-medium">
-            <a href="/regra" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
+            <a href="/regra/" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
             <a href="/usuario/login" class="hover:text-yellow-300 transition-colors duration-300">LOGIN</a>
-            <a href="#" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
+            <a href="/categoria" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
         </nav>
         <div class="md:hidden flex items-center">
             <button id="menu-button" class="text-white focus:outline-none">
@@ -25,9 +25,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
-        <a href="/regra" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
-        <a href="#" class="hover:text-yellow-300 transition-colors duration-300">LOGIN</a>
-        <a href="#" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
+        <a href="/regra/" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
+        <a href="/usaurio/login" class="hover:text-yellow-300 transition-colors duration-300">LOGIN</a>
+        <a href="/categoria" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
     </div>
 
 <!-- Main Content -->
