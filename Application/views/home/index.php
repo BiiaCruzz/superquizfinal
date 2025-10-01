@@ -8,7 +8,9 @@
         <nav class="hidden md:flex items-center space-x-8 text-lg font-medium">
             <a href="/regra/" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
             <a href="/usuario/login" class="hover:text-yellow-300 transition-colors duration-300">LOGIN</a>
-            <a href="/categoria" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
+            <a href="/categoria" class="hover:text-yellow-300 transition-colors duration-300">Categoria</a>
+            <a href="/pergunta" class="hover:text-yellow-300 transition-colors duration-300">Pergunta</a>
+            <a href="/resposta" class="hover:text-yellow-300 transition-colors duration-300">Resposta</a>
         </nav>
         <div class="md:hidden flex items-center">
             <button id="menu-button" class="text-white focus:outline-none">
@@ -27,7 +29,6 @@
         </button>
         <a href="/regra/" class="hover:text-yellow-300 transition-colors duration-300">INFORMAÇÕES</a>
         <a href="/usaurio/login" class="hover:text-yellow-300 transition-colors duration-300">LOGIN</a>
-        <a href="/categoria" class="hover:text-yellow-300 transition-colors duration-300">CONTATO</a>
     </div>
 
 <!-- Main Content -->

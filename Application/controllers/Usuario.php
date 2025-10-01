@@ -86,7 +86,7 @@ public function cadastro()
           if ($usuario && password_verify($senha, $usuario->senha)) {
               session_start();
               $_SESSION['usuario_logado'] = $usuario;
-              $this->redirect('/home');
+              $this->redirect('/ranking');
           } else {
               $this->view('usuario/login', ['erro' => 'Nome ou senha inválidos.']);
           }
